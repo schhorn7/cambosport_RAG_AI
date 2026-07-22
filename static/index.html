@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CamboSport</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h2 class="sidebar-title">Settings</h2>
+
+        <label class="field">
+          <span>Number of chunks to retrieve</span>
+          <input type="number" id="topK" min="1" max="10" value="3" />
+        </label>
+
+        <fieldset class="field">
+          <legend>Answer mode</legend>
+          <label class="radio">
+            <input type="radio" name="mode" value="llm" checked />
+            LLM (grounded, streamed)
+          </label>
+          <label class="radio">
+            <input type="radio" name="mode" value="extractive" />
+            Extractive (no API call)
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <span>Latency</span>
+          <div class="latency" id="latency">—</div>
+        </div>
+
+        <hr />
+
+        <div class="field">
+          <span id="indexSummary">Loading index…</span>
+        </div>
+        <details class="doc-list">
+          <summary>Documents in this index</summary>
+          <ul id="docList"></ul>
+        </details>
+
+        <button type="button" id="resetBtn" class="reset-btn">
+          Clear conversation
+        </button>
+      </aside>
+
+      <main class="content" id="mainContent">
+        <div class="welcome" id="welcome">
+          <h1>🔎 CamboSport AI Search System</h1>
+          <p class="subtitle">
+            Ask a question about the indexed documents below.
+          </p>
+        </div>
+
+        <div class="messages" id="history"></div>
+
+        <div class="composer-dock" id="composerDock">
+          <form id="composer">
+            <textarea
+              id="queryInput"
+              rows="1"
+              placeholder="Ask a question…"
+            ></textarea>
+            <button type="submit" id="sendBtn">Search</button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

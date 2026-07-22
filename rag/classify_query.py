@@ -1,0 +1,103 @@
+import json
+from datetime import datetime, timedelta
+from typing import Dict, Any, Optional
+from openai import OpenAI
+
+
+def classify_and_extract_query(user_query: str, api_key: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Analyzes user intent to determine if a date filter is needed and extracts ISO dates.
+    Strips relative temporal keywords from the search query for better vector matching.
+    """
+    today_str = datetime.now().strftime("%Y-%m-%d")
+
+    # Fallback if no Gemini API key is provided
+    if not api_key:
+        return {
+            "clean_query": user_query,
+            "has_date_filter": False,
+            "start_date": None,
+            "end_date": None
+        }
+
+    system_prompt = f"""
+        You are a date extraction assistant.
+
+        Today's date is {today_str}.
+
+        Your task is to extract any date or time expression from the user's query and return ONLY a valid JSON object with this schema:
+
+        {{
+        "clean_query": string,
+        "has_date_filter": boolean,
+        "start_date": "YYYY-MM-DD" | null,
+        "end_date": "YYYY-MM-DD" | null
+        }}
+
+        Rules:
+
+        - Remove only the date/time expressions from the query when generating "clean_query".
+        - Keep the meaning of the remaining query unchanged.
+        - If no date or time is mentioned, set:
+        - "has_date_filter" = false
+        - "start_date" = null
+        - "end_date" = null
+        - Calculate all dates relative to today's date.
+        - Return dates in YYYY-MM-DD format.
+
+        Interpret these expressions:
+
+        - today
+        - yesterday
+        - tomorrow
+        - X days ago
+        - last X days
+        - past X days
+        - recent X days
+        - within the last X days
+        - this week
+        - last week
+        - this month
+        - last month
+        - this year
+        - last year
+        - explicit dates (e.g. March 5, 2026 or 2026-03-05)
+
+        Date rules:
+
+        - "last/past/recent/within X days" → start_date = today - X days, end_date = today.
+        - "X days ago" → start_date = that exact day, end_date = that exact day.
+        - "today", "yesterday", "tomorrow" → use the exact date for both start_date and end_date.
+
+        Return ONLY the JSON object.
+        """
+
+    client = OpenAI(
+        api_key=api_key,
+        base_url="https://api.groq.com/openai/v1",
+    )
+
+    try:
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",  # Updated to active Gemini model name
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_query}
+            ],
+            temperature=0.0
+        )
+        content = response.choices[0].message.content.strip()
+        
+        # Clean up code fences if returned by the LLM
+        if content.startswith("```"):
+            content = content.split("```")[1].replace("json", "").strip()
+
+        return json.loads(content)
+    except Exception as e:
+        print(f"Query classification fallback triggered: {e}")
+        return {
+            "clean_query": user_query,
+            "has_date_filter": False,
+            "start_date": None,
+            "end_date": None
+        }

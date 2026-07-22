@@ -1,0 +1,34 @@
+# Core (required to run the starter as-is)
+streamlit
+scikit-learn
+numpy
+pandas
+
+# Optional upgrades — install when you get there
+# sentence-transformers   # real embeddings instead of TF-IDF
+# faiss-cpu               # or chromadb, for a real vector database at scale
+# anthropic                # or openai / ollama, for LLM-generated answers
+# pypdf                    # if you want to ingest PDF documents
+
+
+# --- Core Vector Database & Embeddings ---
+chromadb>=0.4.24
+sentence-transformers>=2.5.0
+
+# --- OpenAI & RAG Framework ---
+openai>=1.12.0
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-openai>=0.0.5
+langchain-text-splitters>=0.0.1
+
+# --- Web Scraping & HTML Parsing ---
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+trafilatura>=1.8.0
+
+# --- Frontend UI & Environment Variables ---
+python-dotenv>=1.0.0
+
+fastapi
+uvicorn
