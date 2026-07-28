@@ -149,11 +149,22 @@ Modes provided:
 #     return extractive_answer(query, retrieved)
 
 import os
+from datetime import datetime
 from typing import List, Tuple, Optional, Iterator, Dict
 
 from openai import OpenAI
 
 from .ingest import Chunk
+
+
+def _format_date(ts) -> str:
+    """Convert a Unix timestamp (int or str) to YYYY-MM-DD, or return as-is if already formatted."""
+    if not ts:
+        return "Unknown date"
+    try:
+        return datetime.fromtimestamp(int(ts)).strftime("%Y-%m-%d")
+    except (ValueError, TypeError, OSError):
+        return str(ts)
 
 BOT_TOPIC = "Sport News Article Chatbot"
 
@@ -193,7 +204,7 @@ def _build_messages(query: str, retrieved: List[Tuple[Chunk, float]],
                      history: Optional[List[Dict[str, str]]] = None) -> List[Dict[str, str]]:
     """Shared message-building logic for both the blocking and streaming paths."""
     context = "\n---\n".join(
-        f"Source: {c.title}\n{c.text}" for c, _ in retrieved
+        f"Source: {c.title}\nDate: {_format_date(c.date)}\nURL: {c.url}\n{c.text}" for c, _ in retrieved
     )
     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(topic=BOT_TOPIC, context=context)
 
