@@ -104,7 +104,7 @@ Conversation state is in-memory and single-process — restarting the server cle
 ## Query Evaludation
 
 1. Lists Cambodia Volleyball team news in recent 1 month ago (top_k = 3)
-   \_Answer:
+   Answer:
 
 ```
    Based on the context provided from "Cambodia celebrates historic volleyball title with hard fought win over regional rivals - Phnom Penh Post", here are some news about the Cambodia Volleyball team from the recent past:
@@ -117,10 +117,10 @@ Conversation state is in-memory and single-process — restarting the server cle
 
 ```
 
-\_Result: The date filter successfully captured articles published within the last few days (July 20–21, 2026), satisfying the temporal requirement of "recent 1 month ago" and purely related to the Cambodia volleyball team. The top score chucks that we get have 4 out of the 5 retrieved chunks originating from the exact same article (Cambodia celebrates historic volleyball title...). While this ensures high context coverage for that single event, it reduces topic diversity across the 5 allocated slots.
+Result: The date filter successfully captured articles published within the last few days (July 20–21, 2026), satisfying the temporal requirement of "recent 1 month ago" and purely related to the Cambodia volleyball team. The top score chucks that we get have 4 out of the 5 retrieved chunks originating from the exact same article (Cambodia celebrates historic volleyball title...). While this ensures high context coverage for that single event, it reduces topic diversity across the 5 allocated slots.
 
 2.  help descript the situation right now about Cambodia Kun khmer.
-    \_Answer:
+    Answer:
 
 ```
    According to Khov Chhay, the situation with Cambodia's Kun Khmer is very promising. As stated in the article "Khov Chhay: “Kun Khmer no longer seeking the world — world coming to Kun Khmer'” from the Phnom Penh Post, there is a strong wave of support for Kun Khmer, with many countries and organizations from around the world wanting to join and become part of the Kun Khmer family.
@@ -130,10 +130,10 @@ Conversation state is in-memory and single-process — restarting the server cle
    Additionally, events like the Kun Khmer world championships have also helped promote Cambodia's coastal tourism, with foreign participants sharing their experiences on social media and showcasing the country's natural beauty to a global audience (Kun Khmer world champs a 'double whammy' with coastal tourism promotion - Phnom Penh Post). Overall, it seems like Kun Khmer is gaining international recognition and attention, which is also benefiting Cambodia's tourism industry.
 ```
 
-\_Result: The LLM demonstrated strong safety behavior. Instead of inventing or hallucinating match results for Sydney because the containing document does not mention the result. This confirms the grounded prompt template is working as expected.
+Result: The LLM demonstrated strong safety behavior. Instead of inventing or hallucinating match results for Sydney because the containing document does not mention the result. This confirms the grounded prompt template is working as expected.
 
 3. I see the news that there were a conflict after the match end between Cambodia athletes VS Thailand athletes , does it true?
-   \_Answer
+   Answer
 
 ```
    According to the article "Khov Chhay: “Kun Khmer no longer seeking the world — world coming to Kun Khmer'” from the Phnom Penh Post, Cambodia sent a team of boxers to compete in a tournament in Sydney, Australia.
@@ -143,29 +143,29 @@ Conversation state is in-memory and single-process — restarting the server cle
    If you're looking for more information on the event, I recommend checking the article "Khov Chhay: “Kun Khmer no longer seeking the world — world coming to Kun Khmer'” from the Phnom Penh Post for more details.
 ```
 
-\_Result:The answer is out of the topic Kun Khmer and go to the football topic, this happened because the FastAPI/RAG backend is passing only the standalone latest query string to ChromaDB without incorporating conversational context, the system completely lost the "Kun Khmer" context.
+Result:The answer is out of the topic Kun Khmer and go to the football topic, this happened because the FastAPI/RAG backend is passing only the standalone latest query string to ChromaDB without incorporating conversational context, the system completely lost the "Kun Khmer" context.
 
 4. I see the news that there were a conflict after the match end between Cambodia athletes VS Thailand athletes , does it true?
-   \_Answer:
+   Answer:
 
 ```
    I don't have information about that in my knowledge base. The provided context does mention tensions between Cambodia and Thailand, particularly in the article "Can the Young Kouprey upset Thailand and set a second historic record today? - Phnom Penh Post", which notes that there are ongoing border-related tensions between the two countries. However, it does not specifically mention a conflict between Cambodian and Thai athletes after a match. If you're looking for information on a specific incident, I recommend checking the latest news updates or official reports for more information.
 
 ```
 
-\_Result: The answer is out of the topic Kun Khmer and go to the football topic, this happened because the FastAPI/RAG backend is passing only the standalone latest query string to ChromaDB without incorporating conversational context, the system completely lost the "Kun Khmer" context.
+Result: The answer is out of the topic Kun Khmer and go to the football topic, this happened because the FastAPI/RAG backend is passing only the standalone latest query string to ChromaDB without incorporating conversational context, the system completely lost the "Kun Khmer" context.
 
 5. help listing place that held half marathon starting from 1 January 2026 in Cambodia
-   \_Answer:
+   Answer:
 
 ```
    I don't have information about that in my knowledge base. The provided context only mentions a possible 2027 international half marathon on Koh Rong and an adjusted route for the Sihanoukville half marathon, but it does not provide a list of places that have held half marathons in Cambodia starting from January 1, 2026. If you're looking for information on upcoming or past half marathons in Cambodia, I recommend checking the official website of the National Olympic Committee of Cambodia (NOCC) or other reliable sources for more information.
 ```
 
-\_Result:The automatic query classifier/extractor extracted start_date="2026-01-01" from the prompt. Both retrieved articles (published March 5, 2026, and May 13, 2026) satisfy the temporal requirement (greater than 1 January 2026). Rather than making assumptions or falsely listing them as completed events, the LLM correctly identified the context to mention a possible 2027 international half marathon event on Koh Rong.
+Result:The automatic query classifier/extractor extracted start_date="2026-01-01" from the prompt. Both retrieved articles (published March 5, 2026, and May 13, 2026) satisfy the temporal requirement (greater than 1 January 2026). Rather than making assumptions or falsely listing them as completed events, the LLM correctly identified the context to mention a possible 2027 international half marathon event on Koh Rong.
 
 6. help listing place that held half marathon starting from 1 January 2026 in Cambodia (top_k = 5)
-   \_Answer:
+   Answer:
 
 ```
    Based on the provided context, here are the places that are likely to hold or have held a half marathon in Cambodia starting from 1 January 2026:
@@ -177,4 +177,4 @@ Conversation state is in-memory and single-process — restarting the server cle
    Note: The context does not provide information on other half marathons that may have taken place in Cambodia starting from 1 January 2026. These are the only two places mentioned in the context as potential or planned locations for half marathons.
 ```
 
-\_Result: Having more repetitive chunks of the same query gave the LLM extra context regarding the date (March 22 for Sihanoukville). As a result, it shifted from a hard refusal to a helpful list of locations hosting the half marathon.
+Result: Having more repetitive chunks of the same query gave the LLM extra context regarding the date (March 22 for Sihanoukville). As a result, it shifted from a hard refusal to a helpful list of locations hosting the half marathon.
