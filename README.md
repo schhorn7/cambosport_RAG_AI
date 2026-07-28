@@ -103,7 +103,7 @@ Conversation state is in-memory and single-process — restarting the server cle
 
 ## Query Evaludation
 
-1. Lists Cambodia Volleyball team news in recent 1 month ago (top_k = 3)
+1. Lists Cambodia Volleyball team news in recent 1 month ago (top_k = 3) \
    Answer:
 
 ```
@@ -119,7 +119,7 @@ Conversation state is in-memory and single-process — restarting the server cle
 
 Result: The date filter successfully captured articles published within the last few days (July 20–21, 2026), satisfying the temporal requirement of "recent 1 month ago" and purely related to the Cambodia volleyball team. The top score chucks that we get have 4 out of the 5 retrieved chunks originating from the exact same article (Cambodia celebrates historic volleyball title...). While this ensures high context coverage for that single event, it reduces topic diversity across the 5 allocated slots.
 
-2.  help descript the situation right now about Cambodia Kun khmer.
+2.  help descript the situation right now about Cambodia Kun khmer.(top_k = 3) \
     Answer:
 
 ```
@@ -132,7 +132,7 @@ Result: The date filter successfully captured articles published within the last
 
 Result: The LLM demonstrated strong safety behavior. Instead of inventing or hallucinating match results for Sydney because the containing document does not mention the result. This confirms the grounded prompt template is working as expected.
 
-3. I see the news that there were a conflict after the match end between Cambodia athletes VS Thailand athletes , does it true?
+3. I see the news that there were a conflict after the match end between Cambodia athletes VS Thailand athletes , does it true? (top_k = 3) \
    Answer
 
 ```
@@ -145,7 +145,7 @@ Result: The LLM demonstrated strong safety behavior. Instead of inventing or hal
 
 Result:The answer is out of the topic Kun Khmer and go to the football topic, this happened because the FastAPI/RAG backend is passing only the standalone latest query string to ChromaDB without incorporating conversational context, the system completely lost the "Kun Khmer" context.
 
-4. I see the news that there were a conflict after the match end between Cambodia athletes VS Thailand athletes , does it true?
+4. I see the news that there were a conflict after the match end between Cambodia athletes VS Thailand athletes , does it true? (top_k = 3) \
    Answer:
 
 ```
@@ -155,7 +155,7 @@ Result:The answer is out of the topic Kun Khmer and go to the football topic, th
 
 Result: The answer is out of the topic Kun Khmer and go to the football topic, this happened because the FastAPI/RAG backend is passing only the standalone latest query string to ChromaDB without incorporating conversational context, the system completely lost the "Kun Khmer" context.
 
-5. help listing place that held half marathon starting from 1 January 2026 in Cambodia
+5. help listing place that held half marathon starting from 1 January 2026 in Cambodia. (top_k = 3) \
    Answer:
 
 ```
@@ -164,7 +164,7 @@ Result: The answer is out of the topic Kun Khmer and go to the football topic, t
 
 Result:The automatic query classifier/extractor extracted start_date="2026-01-01" from the prompt. Both retrieved articles (published March 5, 2026, and May 13, 2026) satisfy the temporal requirement (greater than 1 January 2026). Rather than making assumptions or falsely listing them as completed events, the LLM correctly identified the context to mention a possible 2027 international half marathon event on Koh Rong.
 
-6. help listing place that held half marathon starting from 1 January 2026 in Cambodia (top_k = 5)
+6. help listing place that held half marathon starting from 1 January 2026 in Cambodia (top_k = 5) \
    Answer:
 
 ```
