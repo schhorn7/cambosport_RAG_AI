@@ -54,6 +54,7 @@ def classify_and_extract_query(user_query: str, api_key: Optional[str] = None) -
         - last X days
         - past X days
         - recent X days
+        - recent x month
         - within the last X days
         - this week
         - last week
@@ -74,12 +75,12 @@ def classify_and_extract_query(user_query: str, api_key: Optional[str] = None) -
 
     client = OpenAI(
         api_key=api_key,
-        base_url="https://api.groq.com/openai/v1",
+        base_url="https://api.deepseek.com",
     )
 
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",  # Updated to active Gemini model name
+            model="deepseek-v4-pro",  # Updated to active Gemini model name
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_query}

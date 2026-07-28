@@ -82,7 +82,7 @@ class VectorStore:
 
         # If dates are not manually passed, run automatic classification/extraction
         if not start_date and not end_date:
-            api_key = os.environ.get("GROQ_API_KEY")
+            api_key = os.environ.get("DEEPSEEK_API_KEY")
             intent = classify_and_extract_query(query, api_key=api_key)
 
             search_query = intent["clean_query"]
