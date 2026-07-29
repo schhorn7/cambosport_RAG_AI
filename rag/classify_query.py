@@ -65,10 +65,15 @@ def classify_and_extract_query(user_query: str, api_key: Optional[str] = None) -
         - explicit dates (e.g. March 5, 2026 or 2026-03-05)
 
         Date rules:
-
-        - "last/past/recent/within X days" → start_date = today - X days, end_date = today.
-        - "X days ago" → start_date = that exact day, end_date = that exact day.
+        - Convert time units to days: 1 week = 7 days, 1 month = 30 days, 1 year = 365 days.
+        - "last/past/recent/within X days/weeks/months/years" → start_date = today - (X × unit_in_days), end_date = today.
+        - "in X daysweeks/months/years ago" → start_date = that exact day(X × unit_in_days), end_date = that exact day.
         - "today", "yesterday", "tomorrow" → use the exact date for both start_date and end_date.
+        - "this week" → start_date = most recent Monday, end_date = today.
+        - "last week" → start_date = Monday of previous week, end_date = Sunday of previous week.
+        - "this month" → start_date = first day of current month, end_date = today.
+        - "last month" → start_date = first day of previous month, end_date = last day of previous month.
+        - "this year" / "last year" → analogous, using Jan 1 as the year boundary.
 
         Return ONLY the JSON object.
         """

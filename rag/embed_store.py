@@ -71,111 +71,6 @@ class VectorStore:
         )
         print("✅ Local vector store build complete!")
 
-    # def query(
-    #     self,
-    #     query: str,
-    #     top_k: int = 3,
-    #     candidate_k: int = 15,
-    #     start_date: Optional[str] = None,
-    #     end_date: Optional[str] = None
-    # ) -> List[Tuple[Chunk, float]]:
-
-    #     threshold = 0.4
-    #     search_query = query
-    #     seen_ids: Set[str] = Set()
-
-
-    #     # If dates are not manually passed, run automatic classification/extraction
-    #     if not start_date and not end_date:
-    #         api_key = os.environ.get("DEEPSEEK_API_KEY")
-    #         intent = classify_and_extract_query(query, api_key=api_key)
-
-    #         search_query = intent["clean_query"]
-    #         if intent.get("has_date_filter"):
-    #             start_date = intent["start_date"]
-    #             end_date = intent["end_date"]
-        
-    #     start_ts = convert_to_timestamp(start_date)
-        
-    #     end_ts = convert_to_timestamp(end_date)
-
-    #     where_filter = None
-    #     if start_ts and end_ts:
-    #         if start_ts == end_ts:
-    #             where_filter = {"date": start_ts}
-    #         else:
-    #             where_filter = {
-    #                 "$and": [
-    #                     {"date": {"$gte": start_ts}},
-    #                     {"date": {"$lte": end_ts}}
-    #                 ]
-    #             }
-    #     elif start_ts:
-    #         where_filter = {"date": {"$gte": start_ts}}
-    #     elif end_ts:
-    #         where_filter = {"date": {"$lte": end_ts}}
-
-    #     results = self.collection.query(
-    #         query_texts=[search_query],
-    #         n_results=candidate_k,
-    #         where=where_filter
-    #     )
-
-    #     if not results['documents'] or not results['documents'][0]:
-    #         return []
-
-    #     retrieved_items = []
-    #     # seen_chunks: Set[str] = set()
-    #     seen_ids: Set[str] = set()
-
-
-    #     for doc_text, meta, dist, chunk_id in zip(
-    #         results['documents'][0],
-    #         results['metadatas'][0],
-    #         results['distances'][0],
-    #         results['ids'][0]
-    #     ):
-    #         #title = meta.get("title", "Untitled")
-
-    #         if chunk_id in seen_ids:
-    #             continue
-
-    #         seen_ids.add(chunk_id)
-
-
-    #         # Cosine similarity conversion (Chroma stores cosine *distance*
-    #         # when hnsw:space="cosine", so similarity = 1 - distance)
-    #         similarity_score = 1.0 - dist
-
-    #         if similarity_score < threshold:
-    #             continue
-
-    #         clean_text = doc_text
-
-
-    #         chunk = Chunk(
-    #             chunk_id=chunk_id,
-    #             title=meta.get("title", "Untitled"),
-    #             url=meta.get("url", ""),
-    #             date=meta.get("date", ""),
-    #             source=meta.get("source", ""),
-    #             author=meta.get("author", ""),
-    #             text=doc_text
-    #         )
-
-           
-            
-    #         retrieved_items.append((chunk, similarity_score))
-
-    #         # Stop as soon as we have top_k distinct chunks
-    #         if len(retrieved_items) == top_k:
-    #             break
-
-    #     if not retrieved_items:
-    #         return []
-            
-    #     return retrieved_items
-
     def query(
         self,
         query: str,
@@ -243,8 +138,6 @@ class VectorStore:
             if similarity_score < threshold:
                 continue
 
-            # Optional Step: If you want to clean Option B's injected headers out of 
-            # your downstream text before giving it to your LLM, do it here:
             clean_text = doc_text
             if "Content: " in doc_text:
                 clean_text = doc_text.split("Content: ", 1)[1]
